@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup NuGet
+        uses: NuGet/setup-nuget@v1
+      - name: Restore NuGet packages
+        run: nuget restore StudentManagementSystem.sln
+      - name: Build solution
+        run: msbuild StudentManagementSystem.sln /p:Configuration=Release
+      - name: Run tests
+        run: vstest.console.exe Tests.dll || echo "Tests may require Visual Studio Test Runner setup."

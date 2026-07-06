@@ -1,0 +1,14 @@
+## Build artifacts
+obj/
+bin/
+*.user
+*.suo
+.vs/
+
+## NuGet
+packages/
+*.nupkg
+
+## OS
+.DS_Store
+Thumbs.db
